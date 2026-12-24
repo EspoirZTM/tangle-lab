@@ -1,76 +1,118 @@
-# Tangle Lab · 扭扭乐的数学世界
+<a href="https://espoirztm.github.io/tangle-lab/"><img src="docs/images/cover.png" width="100%" alt="Tangle Lab · 扭扭乐的数学世界"></a>
 
-[在线体验](https://espoirztm.github.io/tangle-lab/)
+<div align="center">
 
-首页是一段六幕交互故事。顶部的“数学实验室”可以直接打开各实验，“延伸阅读”包含创意工坊和资料库。使用 React、TypeScript、Vite、Three.js、React Three Fiber、SVG、KaTeX 和 Zustand。无需后端，资源随生产构建一并提供。
+### 一根扭扭乐，究竟有多少自由？
 
-## 本地使用
+拖动一个关节，给一条闭环找路，看看一个形状怎样变成空间里的一个点。
 
-使用 Node.js 22.12 或更高版本。在本项目目录打开 PowerShell。
+**[开始六幕故事 ↗](https://espoirztm.github.io/tangle-lab/)**　 · 　[自由实验台](https://espoirztm.github.io/tangle-lab/#%7B%22page%22%3A0%7D)　 · 　[数学手册](docs/guide.md)　 · 　[本地运行](#本地运行)
 
-```powershell
-npm.cmd ci
-npm.cmd run dev
+[![GitHub Pages](https://github.com/EspoirZTM/tangle-lab/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/EspoirZTM/tangle-lab/actions/workflows/pages.yml)
+![React](https://img.shields.io/badge/React-19-167b95?logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-326ac1?logo=typescript&logoColor=white)
+![Three.js](https://img.shields.io/badge/Three.js-WebGL-183345?logo=threedotjs&logoColor=white)
+
+</div>
+
+## 01　一样长，围出的面积也一样吗？
+
+下面三条闭环都由 **12 段半径相同的四分之一圆弧**拼成。先凭直觉选一个，再数数每个形状里有几条深色线段。
+
+[![十二节的三种平面构型及其对偶图](docs/images/twelve.svg)](https://espoirztm.github.io/tangle-lab/#%7B%22page%22%3A1%2C%22dual%22%3Atrue%7D)
+
+<details>
+<summary><b>揭晓答案　·　为什么数线段就够了？</b></summary>
+
+**③ 最大，① 和 ② 一样大。** 深色线段是对偶图的边。设边数为 $m$，圆弧半径为 $r$，闭环围成的面积为
+
+$$A=(4m+\pi)r^2$$
+
+前两个形状各有两条边，第三个有四条。半径取 1 时，第三个多围出了 8 个单位面积。试着在[面积实验](https://espoirztm.github.io/tangle-lab/#%7B%22page%22%3A6%2C%22chapter%22%3A2%7D)里拖动滑块，看每条边怎样贡献一个小方块。
+
+</details>
+
+## 02　从一个形状到另一个，要走几步？
+
+[打开这道 20 节挑战](https://espoirztm.github.io/tangle-lab/#%7B%22page%22%3A2%2C%22group%22%3A20%2C%22from%22%3A16%2C%22to%22%3A30%7D)，从 **#17** 走到 **#31**。先允许反射和平移，再关掉平移。你猜最短路径会变长多少？
+
+[![放大的构型关系图，每个节点显示对应的闭环形状](docs/images/network.png)](https://espoirztm.github.io/tangle-lab/#%7B%22page%22%3A2%2C%22group%22%3A20%2C%22from%22%3A4%2C%22to%22%3A1%7D)
+
+图中共有 **31 个构型、136 对直接连接**。蓝线表示反射，绿线表示平移，双色线表示两种动作都能到达。只有经过节点才能换线，线路交叉处不能抄近道。
+
+<details>
+<summary><b>查看步数与找路方法</b></summary>
+
+两种动作都允许时最少走 **4 步**，只允许反射时最少走 **8 步**。点击「逐层找路」，看搜索从起点向外扩展。终点第一次亮起时的层数就是最短距离。
+
+展开大图后，滚轮或双指可以缩放。放大到 150% 看形状，300% 看邻居数量。按 <kbd>0</kbd> 复位，按 <kbd>Esc</kbd> 退出大图。
+
+</details>
+
+## 03　把一个形状变成一个点
+
+八节闭环在平面上只有一种基本形状。把它拿起来，扭动一个关节，其他关节会跟着调整。把每个关节的角度写下来，就得到一组描述形状的坐标。
+
+| 想弄清的问题 | 可以亲手做的实验 |
+| :--- | :--- |
+| 转满 360°，为什么首尾还有缺口？ | [十八节展平](https://espoirztm.github.io/tangle-lab/#%7B%22page%22%3A6%2C%22chapter%22%3A1%7D) · 点「数箭头」，比较东西和南北的数量 |
+| 明明能动，为什么走不出去？ | [七个锁定构型](https://espoirztm.github.io/tangle-lab/#%7B%22page%22%3A6%2C%22chapter%22%3A4%7D) · 找出 308 节闭环的全部出口 |
+| 两个独立的角度能画成什么？ | [从纸到环面](https://espoirztm.github.io/tangle-lab/#%7B%22page%22%3A6%2C%22chapter%22%3A5%7D) · 选「两个角」，把滑块拖到最右端 |
+| 八个关节能独立调整几个？ | [八节构型空间](https://espoirztm.github.io/tangle-lab/#%7B%22page%22%3A3%7D) · 切换「局部」，再试试花生形 |
+| 字母 R 怎样变成 Z？ | [创意工坊](https://espoirztm.github.io/tangle-lab/#%7B%22page%22%3A4%2C%22studio%22%3A1%7D) · 逐步观看 18 次局部移动 |
+
+> [!NOTE]
+> 两个独立的周期角构成环面。八节闭环还要满足六个闭合方程。约束独立时，局部自由度为 $8-6=2$。仅凭二维投影或采样点云，还不能确定整个构型空间的拓扑。
+
+## 本地运行
+
+使用 Node.js 22.12 或更高版本。项目可在浏览器中独立运行，无需后端。
+
+```bash
+git clone https://github.com/EspoirZTM/tangle-lab.git
+cd tangle-lab
+npm ci
+npm run dev
 ```
 
-用浏览器打开终端显示的本地地址。首次安装后，启动只需第二条命令。在 macOS 和 Linux 中把 npm.cmd 换成 npm。
+打开终端显示的本地地址。Windows PowerShell 若限制脚本执行，可用 `npm.cmd` 代替 `npm`。
 
-| 入口 | 可以试试 |
+<details>
+<summary><b>开发、测试与部署</b></summary>
+
+| 命令 | 用途 |
 | --- | --- |
-| 探索故事 | 滚动、按上下方向键或点底部章节。依次探索自由度、展平、枚举、连通性、锁定与构型空间。第二至第五幕可将所选案例带入实验。 |
-| 自由实验台 | 拖动白点扭动关节，拖动画布旋转，滚轮或双指缩放。切换骨架能看清中心线。 |
-| 平面构型 | 选 12 节，勾选对偶图，固定对比后换一个形状。也可绘制、导入、导出或挑战展平。 |
-| 连通性 | 选 12 节，从第 1 种走到第 3 种。只允许反射时再试一次。关系图支持滚轮、双指缩放和拖动平移。用右下角的展开按钮查看大图。聚焦关系图后可按 +、−、0 缩放或复位，按 Esc 退出大图。196、312 和 308 节案例来自论文图 9 至图 11。 |
-| 构型空间 | 切换双角投影、可旋转的三角度点云和局部采样网格。点选样本，拖动关节记录轨迹。标记起点后稍微移动，再连接到此处。 |
-| 创意工坊 | 输入英文，切换两套字体，逐步播放 R 到 Z，在自由绘制模式编辑对偶图，或导出 SVG 和 PNG 字母海报。 |
-| 资料库 | 查看论文、恢复或删除本机书签。 |
+| `npm test` | 验证枚举、闭合、移动、布线与最短路径 |
+| `npm run build` | 检查 TypeScript 类型并生成静态目录 `dist/` |
+| `npm run test:browser` | 构建后，用已安装的 Chrome 检查桌面与手机视口 |
+| `npm run preview` | 在本地预览生产构建 |
 
-手机下方两个按钮打开工具与手册。空格播放或暂停，左右方向键控制进度，Ctrl + Z 撤销，Ctrl + Shift + Z 重做。输入框和按钮优先使用原生键盘操作。书签最多保留 40 个，清理浏览器数据会将其移除。分享链接不上传任何数据，访问者需能访问同一站点。书签和链接保存实验参数，不保存整段运动记录。
+推送到 `main` 后，[GitHub Actions](.github/workflows/pages.yml) 自动测试、构建并发布到 GitHub Pages。
 
-## 读懂关系图
+</details>
 
-- 以 20 节为例，31 个点之间有 136 对直接连接。其中 36 对既能反射，也能平移。每对端点只计一条边，底层保留全部转轴方案。切换规则时节点位置保持不变。
-- 默认显示全部点、起点的邻线与目标路径。蓝线代表反射，绿线代表平移，双线代表两种操作均可，橙色描边标记最短路径。线路的拐角和交叉都不算一步，只有在节点上才能换线。全图较密时可以悬停查看某一条线，或切到路径视图。
-- 关系图可在 50% 到 600% 之间缩放。节点间距比节点半径增长更快。放大到 150% 可看构型缩略图，300% 可读邻居数。展开后可点击小地图定位。逐层找路会用步数暂时代替节点编号，找到终点后沿最短路径回溯。
-- 关系图使用固定网格和圆角正交走线。src/circuit.ts 预计算全图通道，src/routing.ts 在稀疏视图中根据长度、拐弯、重叠与相交代价寻找线路。图中两点的几何距离与变形步数无关。
+<details>
+<summary><b>从数学问题找到源码</b></summary>
 
-## 验证和发布
+| 主题 | 实现 |
+| --- | --- |
+| 六幕故事与三维玩具 | [Story.tsx](src/Story.tsx) · [Toy.tsx](src/Toy.tsx) |
+| 平面枚举与局部移动 | [plane.ts](src/plane.ts) · [Atlas.tsx](src/Atlas.tsx) |
+| 关系图、正交走线与搜索 | [Network.tsx](src/Network.tsx) · [circuit.ts](src/circuit.ts) · [routing.ts](src/routing.ts) |
+| 闭合求解与角度投影 | [space.ts](src/space.ts) · [World.tsx](src/World.tsx) · [Free.tsx](src/Free.tsx) |
 
-```powershell
-npm.cmd test
-npm.cmd run build
-npm.cmd run test:browser
-npm.cmd run preview
-```
+</details>
 
-Vitest 校验枚举、对偶图、合法移动、锁定案例、字体、闭合、轨迹、数值采样、线路避让、广度优先搜索层数和五个挑战的步数。浏览器测试使用已安装的 Chrome，通过临时本地服务在 /tangle-lab/ 子路径加载 dist，截图写到 output/playwright。验收脚本不向公网发布。
+## 论文与致谢
 
-部署时以本目录作为仓库根目录。构建使用相对路径，普通静态托管也可直接使用 dist。推送到 main 分支后自动构建并部署，也可在 Actions 手动运行工作流。请先核对外部字形等资料的再发布许可。
+平面枚举参考 [Enumeration of Planar Tangles](https://arxiv.org/abs/1906.01541)，局部移动与锁定案例来自 [Tangled Tangles](https://erikdemaine.org/papers/Tangle_MOVES2015/)。八节预设参考 [UIC Virtual Tangle Toy](public/UIC-LICENSE.txt)，字母几何数据来自 [Tangle Font](https://erikdemaine.org/fonts/tangle/)。
 
-## 读者试用建议
+[完整出处、模型边界与字体许可](docs/guide.md)　 · 　[在线资料库](https://espoirztm.github.io/tangle-lab/#%7B%22page%22%3A5%7D)　 · 　[反馈问题](https://github.com/EspoirZTM/tangle-lab/issues)
 
-邀请五位第一次接触 Tangle 的读者分别试用。记录首次拖动所需时间、找到实验入口时的停顿、对箭头计数的解释和选错线路的位置。让每位读者先猜十八节能否放平，再尝试仅用反射连接十二节构型，最后请他们解释为什么两个独立角形成环面却仍不能断言八节闭环的整体形状。此项需真人试用，浏览器测试只覆盖软件行为。
+---
 
-## 数学模型和边界
+<div align="center">
 
-- 第六幕将两个独立的周期角分别粘合成环面。它说明角度的周期性。真实八节的局部图通过微扰寻找两个独立方向，再逐点校正闭合，在局部坐标轴上标明显示范围。降秩时暂停绘制局部网格。
+**[回到实验台，亲手扭一扭 ↗](https://espoirztm.github.io/tangle-lab/#%7B%22page%22%3A0%7D)**
 
-- 每节是一个单位半径四分之一圆。直接由两端单位切向量计算位置与朝向。首尾位置和旋转标架的六维残差用于闭合，八节拖动采用分步延拓与阻尼最小二乘校正，收敛阈值为 1e-9。其余节数可自由扭动，保持闭合的拖动专用于八节。
-- 八节的两个角度投影可能重叠，周期边界也会切断图上的轨迹。它是有限采样，不能据此判断整个空间的拓扑。局部连续连接失败不意味着不存在其他路径。近接触检测采样每条弧的 17 个点，以管径 0.61 比较非相邻弧间距离，不能认证连续无碰撞。8 字形是自接触示例。
-- NEWS 按顺序记录各关节的切向。方格路径每步转直角，重复使用同一无向边会让圆弧共享关节，应排除。起点和遍历方向不影响形状。平面图鉴默认合并旋转、镜像和平移。
-- 小规模形状从固定前两步的所有左右转向中生成。20 节有 31 种，其中 30 种出现在 Torrance 表 4.1 所列的 m ≤ 10 范围，第 31 种对偶图有 12 条边。图鉴按对偶图边数 m 计算面积，半径为 1。
-- 连通性采用 Tangled Tangles 的反射与平移，比较去重后的平面结果。一般二面角运动另有定义。超过 20 节的自定义构型在平面页输入目标后，最多展开 160 个节点，超过 100 节时为 5 个，达到预算仅表示未知。
-- 导入示例为 `______*;______|;*-*-*-*` 或 `ENWS`。也可以使用查询参数 ascii、news。对偶图从一个点开始沿相邻格点绘制，可沿已画的边返回并添加分支。
-
-## 数据与出处
-
-- 中文使用思源黑体、思源宋体的本地 WOFF2 子集，重命名为 TangleLabHei 与 TangleLabSong。OFL 许可在 public/Sans-LICENSE.txt 和 public/Serif-LICENSE.txt。新增文案的未收录字符由系统字体补足。
-
-- [Tangled Tangles](https://erikdemaine.org/papers/Tangle_MOVES2015/) 给出局部规则和反例。src/cases.json 是从用户提供的论文矢量路径提取的方向数据。
-- [Enumeration of Planar Tangles](https://arxiv.org/abs/1906.01541)、[Properties of Regular Tangles](https://arxiv.org/abs/2405.20793)、[OEIS A000644](https://oeis.org/A000644) 用于平面计数和几何。
-- [Flat-State Connectivity](https://erikdemaine.org/papers/Flat2Flat_ISAAC2002/) 与 [Tangled Splines](https://arxiv.org/abs/1610.03129) 用于运动模型和数学说明。
-- 八节预设参考 Sarah Ather、David Dumas、Rolando Medellin 的 UIC Virtual Tangle Toy。原 MIT 许可在 public/UIC-LICENSE.txt。方形预设在运行时重新进行闭合校正。
-- 字形几何数据来自 [Tangle Font](https://erikdemaine.org/fonts/tangle/) 的 font52.js 和 font56.js，作者为 Erik Demaine、Martin Demaine 和 Ronald Taylor。原 56 系列 H 只有 52 节，本站在右上角补一条对偶边。R → Z 以直线形为中间目标独立计算，不主张步数最少。
-
-必要的数据已随项目提供。只有重新提取数据时才需要 PyMuPDF、上级目录的原始论文及互联网连接，运行 python scripts/extract.py。再运行 node --experimental-strip-types scripts/route.mjs 可重建字母变形路径。
-
+</div>
