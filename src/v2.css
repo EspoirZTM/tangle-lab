@@ -1,0 +1,873 @@
+@font-face {
+  font-family: Song;
+  src: url('/Song.woff2');
+}
+@font-face {
+  font-family: Hei;
+  src: url('/Hei.woff2');
+}
+:root {
+  --ink: #183345;
+  --teal: #008c80;
+  font-family: 'Segoe UI', Hei, 'Microsoft YaHei', sans-serif;
+  color: var(--ink);
+}
+.topNav {
+  padding: 0 4%;
+  z-index: 18;
+  background: #fffefa;
+  box-shadow: none;
+  border-color: #1833451c;
+}
+.sections,
+.navActions,
+.bookActions,
+.labStrip,
+.experimentNote,
+.graphControls,
+.wave,
+.dialRow,
+.chapterBar,
+.kicker,
+.graphHeading .netTools {
+  display: flex;
+  align-items: center;
+}
+.sections {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 100%;
+  gap: 40px;
+}
+.sections > div,
+.navActions {
+  height: 100%;
+  position: relative;
+  display: flex;
+  gap: 16px;
+}
+.sections button {
+  font-size: 15px;
+  white-space: nowrap;
+  height: 100%;
+  font-weight: 500;
+  position: relative;
+  gap: 6px;
+}
+.sections button svg {
+  width: 15px;
+}
+.sections .here {
+  color: var(--teal);
+  font-weight: 700;
+}
+.sections .here:after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--teal);
+}
+.topNav .sections button:hover {
+  background: none;
+  color: var(--teal);
+}
+.fly {
+  position: absolute;
+  right: 0;
+  top: 90%;
+  background: white;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  box-shadow: var(--shadow);
+  width: 165px;
+}
+.topNav .fly button {
+  width: 100%;
+  height: 42px;
+  font-size: 14px;
+  justify-content: flex-start;
+  padding: 0 12px;
+  gap: 12px;
+}
+.share {
+  font-size: 14px;
+  border-radius: 50px;
+  padding: 8px 16px;
+  border: 1px solid #cddbd9;
+}
+.menuBack {
+  position: fixed;
+  inset: 0;
+  z-index: 17;
+}
+.story {
+  background: #fbfaf5;
+  height: calc(100dvh - 72px);
+  min-height: 560px;
+  position: relative;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) clamp(100px, 14vh, 148px);
+  padding-bottom: 2vh;
+}
+.scrollBook {
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+  position: relative;
+  overscroll-behavior: contain;
+}
+.pageSpread {
+  height: 100%;
+  position: sticky;
+  top: 0;
+  display: grid;
+  grid-template-columns: 39% 61%;
+  align-items: center;
+  max-width: 1760px;
+  margin: 0 auto;
+}
+.pageSpread + .snap {
+  margin-top: -100cqh;
+}
+.scrollBook {
+  container-type: size;
+}
+.snap {
+  height: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  pointer-events: none;
+}
+.storyText {
+  padding: 0 0 0 6.7vw;
+  z-index: 1;
+}
+.kicker {
+  font-size: 14px;
+  font-weight: 600;
+  gap: 13px;
+  letter-spacing: 2px;
+  color: #0b8277;
+  margin-bottom: clamp(18px, 3.3vh, 42px);
+}
+.kicker i {
+  background: var(--teal);
+  width: 30px;
+  height: 2px;
+}
+.kicker span {
+  height: 4px;
+  width: 4px;
+  border-radius: 50%;
+  background: var(--teal);
+}
+.story h1 {
+  font-family: Song, SimSun, serif;
+  font-size: clamp(38px, min(4.65vw, 8.5vh), 86px);
+  font-weight: 400;
+  line-height: 1.32;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  margin: 0;
+}
+.story h1 em {
+  font-style: normal;
+  color: #008c80;
+  position: relative;
+}
+.story h1 em svg {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  bottom: -0.12em;
+}
+.storyText > p {
+  font-size: clamp(16px, 1.32vw, 21px);
+  max-width: 21em;
+  line-height: 1.95;
+  margin: clamp(18px, 3.4vh, 38px) 0;
+  color: #50606a;
+}
+.bookActions {
+  gap: clamp(15px, 2.1vw, 36px);
+  margin-top: 4.7vh;
+}
+.bookActions button {
+  font-size: 15px;
+  gap: 9px;
+  white-space: nowrap;
+}
+.story .bookActions .next {
+  border-radius: 45px;
+  background: #007e73;
+  color: #fff;
+  padding: 14px 25px;
+  gap: 20px;
+  box-shadow: 0 6px 12px #11796517;
+}
+.bookActions .next:hover {
+  transform: translateY(-2px);
+}
+.asideNote {
+  margin-top: 15px;
+  border-left: 2px solid #ee8852;
+  padding: 0 12px;
+  color: #465864;
+  font-size: 14px;
+  line-height: 1.7;
+  max-height: 15vh;
+  overflow: auto;
+}
+.enterLab {
+  margin-top: 15px;
+  color: var(--teal);
+  font-size: 13px;
+}
+.scene {
+  position: relative;
+  height: 98%;
+  margin-right: 3vw;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: end;
+  padding-bottom: 2.5vh;
+  isolation: isolate;
+}
+.scene:before {
+  content: '';
+  position: absolute;
+  inset: 0 -2vw 0 -4vw;
+  z-index: -1;
+  background-image:
+    linear-gradient(#6f9caa24 1px, transparent 1px), linear-gradient(90deg, #6f9caa24 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse closest-side at center, black 47%, transparent 115%);
+}
+.art {
+  position: absolute;
+  inset: 6% 2% 18%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.art > svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.art.heroToy {
+  inset: 0 0 14%;
+}
+.art .toy {
+  inset: 0;
+  touch-action: pan-y;
+}
+.art .axis,
+.art .zoom {
+  display: none;
+}
+.heroToy .toy .shadow {
+  top: 88% !important;
+}
+.heroToy .hotspot:not(.picked):hover circle {
+  fill: #fff;
+  stroke: #ee8151;
+  stroke-width: 2;
+}
+.figureNo,
+.redo {
+  position: absolute;
+  top: 7%;
+  font:
+    12px/1.4 'Segoe UI',
+    Hei;
+  letter-spacing: 1.4px;
+  color: #718287;
+}
+.figureNo {
+  left: 7%;
+  top: 9%;
+}
+.redo {
+  right: 7%;
+  width: 36px;
+  height: 36px;
+  background: #fffefa;
+  border: 1px solid #d3dfde;
+  border-radius: 50%;
+}
+.labStrip {
+  max-width: 100%;
+  gap: 20px;
+  z-index: 3;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.labStrip input {
+  margin: 0;
+  width: 160px;
+}
+.labStrip .seg {
+  background: #fffefa;
+  border: 1px solid #d1ddda;
+  padding: 4px;
+  border-radius: 30px;
+}
+.labStrip .seg button {
+  border-radius: 20px;
+  font-size: 14px;
+  padding: 7px 16px;
+  flex: auto;
+}
+.labStrip .seg button.on {
+  background: #dff2eb;
+  box-shadow: none;
+  color: #007567;
+}
+.labStrip > button {
+  color: #007e75;
+}
+.experimentNote {
+  font-size: 13px;
+  color: #576d78;
+  gap: 8px;
+  margin-top: 14px;
+  justify-content: center;
+}
+.dialRow {
+  gap: 7px;
+}
+.dialRow button {
+  width: 20px;
+  height: 20px;
+  border: 1.6px solid #89a3aa;
+  border-radius: 100%;
+}
+.dialRow button:before {
+  content: '';
+  width: 2px;
+  height: 8px;
+  margin-top: -7px;
+  background: currentColor;
+}
+.dialRow .current {
+  background: var(--teal);
+  color: white;
+  border-color: var(--teal);
+}
+.chapterBar {
+  margin: 0 auto;
+  width: 87%;
+  max-width: 1550px;
+  border-top: 1px solid #19364826;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0;
+}
+.chapterBar button {
+  height: 100%;
+  position: relative;
+  gap: 1.2vw;
+  font-weight: 600;
+  font-size: clamp(14px, 1.1vw, 19px);
+  justify-content: center;
+}
+.chapterBar button + button:before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 30%;
+  height: 40%;
+  width: 1px;
+  background: #1833451c;
+}
+.chapterBar button.live:after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -2px;
+  height: 3px;
+  background: var(--teal);
+}
+.chapterBar .live {
+  color: #008c80;
+}
+.chapterBar svg {
+  width: clamp(40px, 3.6vw, 70px);
+  height: 54%;
+  color: #008c80;
+}
+.chapterBar button:nth-child(4) svg {
+  color: #356fd1;
+}
+.chapterBar button:nth-child(5) svg {
+  color: #e07539;
+}
+.chapterBar span {
+  display: grid;
+  text-align: left;
+  gap: 3px;
+}
+.chapterBar small {
+  font: 600 12px monospace;
+  color: #809095;
+  letter-spacing: 1px;
+}
+.chapterBar .live small {
+  color: var(--teal);
+}
+.art.areaDemo > svg,
+.reach > svg {
+  width: 50%;
+}
+.reach > .toy {
+  right: 50%;
+}
+.reach .toy + svg {
+  margin-left: auto;
+}
+.sumParts {
+  max-width: 40%;
+  margin-left: 5%;
+  background: #fbfaf5;
+}
+.sumParts .areaViz {
+  background: #fff6df;
+  margin: 10px 0;
+}
+.panel {
+  border-radius: 12px;
+  box-shadow: 0 3px 12px #14324608;
+}
+.wire {
+  cursor: pointer;
+}
+.wire path {
+  vector-effect: non-scaling-stroke;
+  fill: none;
+}
+.wire:hover path:nth-last-child(2) {
+  stroke: #f47735;
+  stroke-width: 3;
+}
+.netTools {
+  margin-top: 10px;
+}
+.wave {
+  margin-top: 7px;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--teal);
+}
+.wave button {
+  padding: 3px 5px;
+}
+.graphHeading .netTools {
+  margin-top: 0;
+  gap: 10px;
+}
+.mininet {
+  width: 95px;
+  border: 1px solid var(--line);
+  margin-top: 14px;
+  cursor: crosshair;
+}
+.tasks {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.tasks button {
+  display: block;
+}
+@media (max-height: 810px) and (min-width: 901px) {
+  .story {
+    height: calc(100dvh - 62px);
+  }
+}
+@media (max-width: 1000px) {
+  .sections {
+    gap: 16px;
+  }
+  .storyText {
+    padding-left: 4vw;
+  }
+  .dialRow {
+    gap: 4px;
+  }
+  .scene {
+    margin-right: 2vw;
+  }
+  .graphHeading {
+    gap: 10px;
+  }
+  .graphHeading .netTools {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 900px) {
+  .story {
+    height: calc(100dvh - 60px);
+  }
+  .topNav {
+    padding-inline: 2%;
+  }
+  .share {
+    display: none;
+  }
+  .navActions {
+    gap: 0;
+  }
+  .story h1 {
+    font-size: 4.9vw;
+  }
+  .bookActions {
+    gap: 8px;
+  }
+  .story .bookActions .next {
+    padding: 11px 15px;
+    gap: 6px;
+  }
+  .labStrip {
+    gap: 7px;
+  }
+  .labStrip .seg button {
+    padding: 6px 10px;
+  }
+  .chapterBar {
+    width: 95%;
+  }
+  .chapterBar button {
+    font-size: 13px;
+  }
+  .chapterBar button svg {
+    width: 30px;
+  }
+}
+@media (max-width: 740px) {
+  .topNav .brand {
+    font-size: 0;
+    gap: 0;
+  }
+  .topNav .brand img {
+    width: 30px;
+  }
+  .topNav .sections {
+    gap: 14px;
+  }
+  .sections button {
+    font-size: 13px;
+    gap: 1px;
+  }
+  .sections button svg {
+    width: 12px;
+  }
+  .story {
+    grid-template-rows: minmax(0, 1fr) 68px;
+    padding-bottom: 5px;
+    min-height: 610px;
+  }
+  .pageSpread {
+    display: flex;
+    flex-direction: column;
+    padding: 0 4vw;
+    justify-content: center;
+  }
+  .storyText {
+    width: 100%;
+    padding: 18px 3% 0;
+  }
+  .kicker {
+    font-size: 11px;
+    gap: 7px;
+    margin-bottom: 9px;
+  }
+  .story h1 {
+    font-size: min(8.4vw, 4.5vh);
+    line-height: 1.22;
+  }
+  .storyText > p {
+    font-size: 14px;
+    max-width: 100%;
+    margin: 11px 0;
+    line-height: 1.65;
+  }
+  .bookActions {
+    margin: 10px 0 0;
+    gap: 18px;
+  }
+  .bookActions button {
+    font-size: 13px;
+  }
+  .enterLab {
+    position: absolute;
+    right: 7%;
+    margin-top: -31px;
+    font-size: 12px;
+  }
+  .asideNote {
+    position: absolute;
+    background: #fff;
+    padding: 15px;
+    z-index: 4;
+    max-width: 83vw;
+    max-height: 28vh;
+    box-shadow: var(--shadow);
+  }
+  .scene {
+    width: 100%;
+    margin: 0;
+    flex: 1;
+    padding-bottom: 14px;
+  }
+  .art,
+  .art.heroToy {
+    inset: 0 0 24%;
+  }
+  .figureNo {
+    font-size: 10px;
+    left: 1%;
+  }
+  .redo {
+    right: 0;
+    top: 3%;
+  }
+  .chapterBar button {
+    flex-direction: column;
+    gap: 1px;
+    font-size: 11px;
+  }
+  .chapterBar button svg {
+    height: 30px;
+  }
+  .chapterBar small {
+    display: none;
+  }
+  .experimentNote {
+    font-size: 11px;
+    margin-top: 8px;
+    text-align: center;
+    line-height: 1.45;
+  }
+  .dialRow {
+    display: none;
+  }
+  .labStrip .seg button {
+    padding: 5px 7px;
+    font-size: 12px;
+  }
+  .labStrip button {
+    font-size: 12px;
+  }
+  .labStrip input {
+    width: 105px;
+  }
+  .mininet {
+    display: none;
+  }
+  .graphHeading .netTools {
+    order: 4;
+    width: 100%;
+    justify-content: center;
+  }
+  .graphHeading .wave {
+    margin: 0;
+  }
+  .graphControls button {
+    font-size: 12px;
+  }
+  .sumParts .formula {
+    font-size: 12px;
+    padding: 5px;
+  }
+  .sumParts p {
+    font-size: 12px;
+  }
+}
+
+.rotatePlot {
+  touch-action: none;
+  cursor: grab;
+  width: 100%;
+}
+.rotatePlot:active {
+  cursor: grabbing;
+}
+.node:focus {
+  outline: none;
+}
+.node:focus-visible > circle {
+  stroke: #ea7234;
+  stroke-width: 3px;
+}
+.node:hover > circle {
+  fill: #ffe6b5;
+}
+.cameraChoices .row {
+  margin-block: 12px;
+}
+.cameraChoices button {
+  font-size: 13px;
+  color: var(--teal);
+}
+.cameraChoices {
+  margin-bottom: 12px;
+}
+.joints.large button {
+  height: 72px;
+  gap: 1px;
+}
+.angleTick {
+  display: block;
+  width: 20px;
+  height: 20px;
+  border: 1px solid #6e9796;
+  border-radius: 50%;
+  position: relative;
+}
+.angleTick:before {
+  content: '';
+  position: absolute;
+  width: 2px;
+  height: 9px;
+  top: 1px;
+  background: var(--teal);
+  left: 8px;
+}
+.angleTick:after {
+  content: '';
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  inset: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.sumParts .areaViz {
+  min-height: 95px;
+  overflow: hidden;
+}
+.sumParts .areaViz span {
+  flex-shrink: 0;
+}
+.sumParts .areaViz i {
+  transition:
+    opacity 0.15s,
+    transform 0.12s;
+}
+.posterBtns {
+  margin-top: 12px;
+}
+.labStrip > button {
+  min-height: 34px;
+  gap: 5px;
+}
+.labStrip > button:disabled {
+  opacity: 0.5;
+}
+.library h1 {
+  font-family: Song, serif;
+  font-size: 28px;
+  font-weight: 400;
+}
+.readingList {
+  display: block;
+  max-width: 990px;
+  background: #fffefa;
+  padding: 0 3vw;
+}
+.readingList .card {
+  box-shadow: none;
+  background: transparent;
+  padding: 24px 0;
+  display: grid;
+  grid-template-columns: auto 128px;
+  column-gap: 20px;
+  border: none;
+  border-radius: 0;
+  border-top: 1px solid #dae4e3;
+}
+.readingList .card > button {
+  grid-column: 2;
+  grid-row: 1/4;
+  align-self: center;
+  margin: auto;
+}
+.readingList small {
+  color: var(--teal);
+}
+.readingList h2 {
+  font:
+    600 21px Georgia,
+    serif;
+}
+@media (max-width: 740px) {
+  .readingList .card {
+    display: flex;
+  }
+  .readingList .card > button {
+    margin: 0;
+    align-self: start;
+  }
+  .scene .art {
+    bottom: 26%;
+  }
+  .scene .art.heroToy {
+    bottom: 20%;
+  }
+  .labStrip > button {
+    padding: 2px 3px;
+  }
+  .sumParts .areaViz {
+    padding: 10px;
+    gap: 6px;
+  }
+  .pageSpread .labStrip {
+    gap: 5px;
+  }
+  .sumParts .areaViz i {
+    width: 21px;
+    height: 21px;
+  }
+  .sumParts .areaViz span {
+    width: 21px;
+    height: 21px;
+  }
+}
+@media (max-width: 370px) {
+  .topNav .sections {
+    gap: 6px;
+  }
+  .topNav .sections button {
+    font-size: 12px;
+  }
+  .enterLab {
+    right: 4%;
+  }
+  .labStrip .seg button {
+    padding: 6px;
+  }
+  .chapterBar button {
+    font-size: 10px;
+  }
+  .storyText > p {
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:after,
+  *:before {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
